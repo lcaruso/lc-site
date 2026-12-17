@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { artigosVisiveis, dataBR } from '../../lib';
+const artigos = await artigosVisiveis();
+---
+<Base titulo="Artigos" descricao="Leituras de mercado e bastidores do que eu construo, sempre com fonte.">
+  <div class="wrap">
+    <section class="hero">
+      <span class="label">Artigos</span>
+      <h1 class="display">Artigos</h1>
+      <p class="lede">O texto completo mora aqui. Nas redes, vai só um recorte.</p>
+    </section>
+    <section>
+      <ul class="list">
+        {artigos.map((a) => (
+          <li>
+            <span class="label">{a.data.pilar} · {dataBR(a.data.data)}</span>
+            {a.data.rascunho && <span class="tag lava">Rascunho</span>}
+            <a class="title" href={`/artigos/${a.id}/`}>{a.data.titulo}</a>
+            <p>{a.data.resumo}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

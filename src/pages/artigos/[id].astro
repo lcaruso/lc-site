@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { artigosVisiveis, dataBR } from '../../lib';
+
+export async function getStaticPaths() {
+  const artigos = await artigosVisiveis();
+  return artigos.map((artigo) => ({ params: { id: artigo.id }, props: { artigo } }));
+}
+const { artigo } = Astro.props;
+const { Content } = await render(artigo);
+---
+<Base titulo={artigo.data.titulo} descricao={artigo.data.resumo}>
+  <article class="wrap">
+    <div class="read prose">
+      <span class="label">{artigo.data.pilar} · {dataBR(artigo.data.data)}</span>
+      {artigo.data.rascunho && <span class="tag lava">Rascunho</span>}
+      <h1 style="margin-top:14px">{artigo.data.titulo}</h1>
+      <Content />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { mostrarRascunhos } from '../lib';
+
+interface Props { titulo?: string; descricao?: string; }
+const { titulo, descricao = 'Leonardo Caruso: leituras de mercado com dado na mão e o que eu construo, acelerado por IA.' } = Astro.props;
+const tituloFinal = titulo ? `${titulo} · LC Creative` : 'Leonardo Caruso · LC Creative';
+const caminho = Astro.url.pathname;
+const nav = [
+  { href: '/artigos/', rotulo: 'Artigos' },
+  { href: '/estudio/', rotulo: 'Estúdio' },
+  { href: '/sobre/', rotulo: 'Sobre' },
+];
+const canonical = new URL(caminho, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tituloFinal}</title>
+  <meta name="description" content={descricao} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content={tituloFinal} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  {mostrarRascunhos && <meta name="robots" content="noindex" />}
+</head>
+<body>
+  {mostrarRascunhos && <div class="draft-bar">PRÉVIA PRIVADA · NÃO PUBLICADA</div>}
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/">LC Creative</a>
+      <nav>
+        {nav.map((n) => <a href={n.href} aria-current={caminho.startsWith(n.href) ? 'page' : undefined}>{n.rotulo}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <span class="label">Feito por mim, acelerado por IA</span>
+      <span class="label">Leonardo Caruso · São Paulo</span>
+    </div>
+  </footer>
+</body>
+</html>

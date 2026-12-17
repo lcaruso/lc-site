@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { artigosVisiveis, dataBR } from '../lib';
+const artigos = (await artigosVisiveis()).slice(0, 3);
+---
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <span class="label">LC Creative · São Paulo</span>
+      <h1 class="display">Leonardo<br />Caruso</h1>
+      <p class="lede">Executivo de mídia que constrói. Escrevo sobre o mercado com dado na mão e mostro, em público, o que eu construo com a ajuda de IA.</p>
+    </section>
+
+    <section>
+      <h2 class="section">O que você encontra aqui</h2>
+      <div class="grid3">
+        <div class="card">
+          <h3>Leituras de mercado</h3>
+          <p>Mídia, streaming, CTV e IA, sempre com uma fonte e espaço para outras leituras.</p>
+        </div>
+        <div class="card">
+          <h3>Feito por mim</h3>
+          <p>Produtos, automações e este site, construídos por mim e acelerados por IA, com os bastidores abertos.</p>
+        </div>
+        <div class="card">
+          <h3>Recursos e indicações</h3>
+          <p>Ferramentas, leituras e referências que uso de verdade. <span class="tag">Em breve</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section">Artigos recentes</h2>
+      {artigos.length === 0 ? (
+        <p class="lede">O primeiro artigo chega em breve.</p>
+      ) : (
+        <ul class="list">
+          {artigos.map((a) => (
+            <li>
+              <span class="label">{a.data.pilar} · {dataBR(a.data.data)}</span>
+              {a.data.rascunho && <span class="tag lava">Rascunho</span>}
+              <a class="title" href={`/artigos/${a.id}/`}>{a.data.titulo}</a>
+              <p>{a.data.resumo}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <a href="/artigos/">Todos os artigos</a>
+    </section>
+
+    <section>
+      <h2 class="section">Estúdio</h2>
+      <div class="card">
+        <span class="tag">Em construção</span>
+        <h3 style="margin-top:12px">Obra em Dia</h3>
+        <p>A obra entendida em segundos. Um produto LC Creative.</p>
+        <a href="/estudio/">Conhecer o Estúdio</a>
+      </div>
+    </section>
+  </div>
+</Base>

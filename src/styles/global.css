@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Space+Mono&display=swap');
+
+:root {
+  --bg: #080810;
+  --surface: #11111c;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #ecebf2;
+  --muted: rgba(236, 235, 242, 0.6);
+  --lava: #ff5e1a;
+  --lava-2: #ff8c00;
+  --signal: #3ecfff;
+  --max: 1080px;
+  --read: 680px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--text); }
+body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 18px; line-height: 1.65; }
+a { color: inherit; text-decoration-color: var(--lava); text-underline-offset: 3px; }
+a:hover { color: var(--lava); }
+img { max-width: 100%; height: auto; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.read { max-width: var(--read); }
+
+.display { font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; letter-spacing: 0.04em; line-height: 0.95; font-weight: 400; }
+.lede { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.3; color: var(--muted); }
+.label { font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+header.site .brand { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.18em; text-decoration: none; }
+header.site nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+header.site nav a { font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+header.site nav a[aria-current='page'], header.site nav a:hover { color: var(--text); }
+
+main { padding: clamp(48px, 8vw, 96px) 0; }
+section + section { margin-top: clamp(56px, 8vw, 96px); }
+
+.hero h1 { font-size: clamp(64px, 11vw, 148px); }
+.hero .lede { margin-top: 20px; max-width: 760px; }
+.hero .label { margin-bottom: 18px; display: block; }
+
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.05em; font-weight: 400; }
+.card p { color: var(--muted); margin-top: 6px; }
+
+.list { list-style: none; margin-top: 24px; border-top: 1px solid var(--line); }
+.list li { border-bottom: 1px solid var(--line); padding: 22px 0; }
+.list a.title { font-size: 24px; font-weight: 700; text-decoration: none; display: block; line-height: 1.3; }
+.list p { color: var(--muted); margin-top: 6px; }
+
+.tag { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
+.tag.lava { border-color: var(--lava); color: var(--lava); }
+
+h2.section { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 56px); letter-spacing: 0.05em; }
+
+.prose h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(44px, 7vw, 80px); line-height: 1; letter-spacing: 0.03em; }
+.prose h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 0.04em; margin: 44px 0 10px; }
+.prose p, .prose ul, .prose ol { margin-top: 18px; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose blockquote { border-left: 2px solid var(--lava); padding-left: 18px; color: var(--muted); margin-top: 18px; }
+
+.btn { display: inline-block; margin-top: 20px; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; color: #fff; background: linear-gradient(90deg, var(--lava-2), var(--lava)); }
+.btn:hover { color: #fff; filter: brightness(1.08); }
+
+.draft-bar { background: var(--lava); color: #0b0b12; font-family: 'Space Mono', monospace; font-size: 12px; text-align: center; padding: 6px; letter-spacing: 0.08em; }
+
+footer.site { border-top: 1px solid var(--line); padding: 32px 0 48px; }
+footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
