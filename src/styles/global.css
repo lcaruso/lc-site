@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Space+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Space+Mono&display=swap');
 
 :root {
   --bg: #080810;
@@ -15,7 +15,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--text); }
-body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 18px; line-height: 1.65; }
+body { font-family: 'Inter', system-ui, sans-serif; font-size: 18px; line-height: 1.65; }
 a { color: inherit; text-decoration-color: var(--lava); text-underline-offset: 3px; }
 a:hover { color: var(--lava); }
 img { max-width: 100%; height: auto; }
@@ -278,3 +278,7 @@ main > section.wrap[data-tone], main > section.rail { padding-block: clamp(48px,
 .split .w { line-height: 1; padding-bottom: 0.08em; }
 h2.split.section { line-height: 1; }
 .feature.big .media { aspect-ratio: auto; height: 100%; min-height: 320px; }
+
+/* Ritmo do texto nos cartões */
+.product-copy p + p, .studio p + p { margin-top: 14px; }
+.product-copy .lede + p { margin-top: 18px; }
