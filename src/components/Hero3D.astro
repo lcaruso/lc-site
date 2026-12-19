@@ -10,6 +10,9 @@ const camadas = [
 ---
 <section class="hero3d" aria-label="Apresentação">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true">
+    {camadas.map((c, i) => <span class="plane" style={`--c:${c.cor};--i:${i}`}></span>)}
+  </div>
   <div class="hero3d-veil" aria-hidden="true"></div>
   <div class="wrap hero3d-ui">
     <span class="label reveal">LC Creative · São Paulo</span>

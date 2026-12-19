@@ -247,3 +247,13 @@ a.card, a.card:hover { color: inherit; text-decoration: none; }
   .js .split .wi { transform: none; transition: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* Herói sem WebGL: quatro planos de grade em perspectiva, desenhados em CSS */
+.hero-fallback { display: none; position: absolute; inset: 0; perspective: 900px; overflow: hidden; }
+.no-webgl .hero-fallback { display: block; }
+.no-webgl #hero-canvas { display: none; }
+.hero-fallback .plane { position: absolute; left: 30%; width: 90%; height: 46%; top: calc(4% + var(--i) * 20%); transform: rotateX(72deg) rotateZ(-12deg); opacity: 0.55;
+  background-image: linear-gradient(var(--c) 1px, transparent 1px), linear-gradient(90deg, var(--c) 1px, transparent 1px); background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%); animation: plane 9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -2s); }
+@keyframes plane { from { transform: rotateX(72deg) rotateZ(-12deg) translateY(0); } to { transform: rotateX(68deg) rotateZ(-6deg) translateY(-40px); } }
+@media (prefers-reduced-motion: reduce) { .hero-fallback .plane { animation: none; } }

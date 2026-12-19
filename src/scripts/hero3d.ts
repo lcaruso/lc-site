@@ -8,7 +8,13 @@ export function iniciarHero() {
   const btns = [...document.querySelectorAll<HTMLButtonElement>('.layer-btn')];
   const camadas = btns.map((b) => ({ nome: b.dataset.nome || '', cor: b.dataset.cor || '#fff' }));
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch {
+    box.classList.add('no-webgl'); // sem 3D no aparelho: entra a versão desenhada em CSS
+    return;
+  }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x080810, 0.028);
