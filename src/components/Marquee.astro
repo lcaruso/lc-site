@@ -1,0 +1,8 @@
+---
+const itens = ['Leituras de mercado', 'Feito por mim', 'Recursos e indicações', 'Acelerado por IA', 'Sempre com fonte'];
+---
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {[0, 1].map(() => itens.map((t) => <span>{t}<i>✦</i></span>))}
+  </div>
+</div>
