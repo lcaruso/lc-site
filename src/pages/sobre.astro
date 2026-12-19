@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 import Split from '../components/Split.astro';
-import { pecas } from '../media';
+import LogoLC from '../components/LogoLC.astro';
+import { pecas, existe } from '../media';
 ---
 <Base titulo="Sobre" descricao="Quem é Leonardo Caruso." campo>
   <div class="wrap">
@@ -10,7 +11,7 @@ import { pecas } from '../media';
       <span class="label reveal">Sobre</span>
       <Split as="h1" text="Sobre" class="display" />
     </section>
-    <section class="about" data-tone="c3">
+    <section class:list={['about', { 'sem-foto': !existe(pecas.retrato) }]} data-tone="c3">
       <Media peca={pecas.retrato} alt="Leonardo Caruso" class="reveal" eager />
       <div class="read prose reveal">
         <p class="lede">Gosto de transformar ideia em coisa que funciona.</p>
@@ -19,7 +20,7 @@ import { pecas } from '../media';
         <p>As opiniões deste site são minhas e não representam as empresas em que trabalho.</p>
         <h2>Fale comigo</h2>
         <p>O melhor canal é o <a href="https://www.linkedin.com/in/lcaruso25">LinkedIn</a>.</p>
-        <div class="logo-anim"><Media peca={pecas.logoAnimado} alt="Logo LC Creative animado" /></div>
+        <div class="logo-anim"><LogoLC /></div>
       </div>
     </section>
   </div>

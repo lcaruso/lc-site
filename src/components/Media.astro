@@ -1,6 +1,5 @@
 ---
 import { existe, type Peca } from '../media';
-import { mostrarRascunhos } from '../lib';
 interface Props { peca: Peca; alt?: string; class?: string; eager?: boolean }
 const { peca, alt = '', class: cls = '', eager = false } = Astro.props;
 const tem = existe(peca);
@@ -8,15 +7,8 @@ const src = `/media/${peca.arquivo}`;
 const poster = peca.tipo === 'video' ? src.replace(/\.mp4$/, '.jpg') : undefined;
 const [w, h] = peca.formato.split(':').map(Number);
 ---
-<figure class={`media ${cls}`} style={`--ratio:${w}/${h}; --tone:var(--${peca.tom})`} data-parallax-box>
+{tem && <figure class={`media ${cls}`} style={`--ratio:${w}/${h}; --tone:var(--${peca.tom})`} data-parallax-box>
   {tem && peca.tipo === 'imagem' && <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" data-parallax="0.12" />}
   {tem && peca.tipo === 'video' && <video src={src} poster={poster} autoplay muted loop playsinline preload="metadata" aria-label={alt}></video>}
   {tem && peca.tipo === 'lottie' && <div class="lottie" data-lottie={src} role="img" aria-label={alt}></div>}
-  {!tem && (
-    <div class="gen" aria-hidden="true">
-      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <span class="grid"></span>
-      {mostrarRascunhos && <span class="slot label">{peca.nome} · {peca.arquivo}</span>}
-    </div>
-  )}
-</figure>
+</figure>}

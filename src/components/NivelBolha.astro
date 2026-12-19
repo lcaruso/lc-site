@@ -1,0 +1,8 @@
+---
+interface Props { grande?: boolean }
+const { grande = false } = Astro.props;
+---
+<div class:list={['level', { big: grande }]} role="img" aria-label="Nível de bolha, símbolo do Obra em Dia">
+  <span class="level-tick l"></span><span class="level-tick r"></span>
+  <span class="bubble"></span>
+</div>

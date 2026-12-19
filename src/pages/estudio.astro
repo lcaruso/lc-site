@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 import Split from '../components/Split.astro';
-import { pecas } from '../media';
+import NivelBolha from '../components/NivelBolha.astro';
+import { pecas, existe } from '../media';
 ---
 <Base titulo="Estúdio" descricao="LC Creative é o estúdio onde eu construo produtos. Cada um tem nome próprio." campo>
   <div class="wrap">
@@ -20,9 +21,9 @@ import { pecas } from '../media';
           <p>Para quem toca reformas e precisa que o cliente entenda e decida rápido. O Obra em Dia transforma a conversa espalhada da obra num painel claro: o que atrasou, o que vence e o que precisa de decisão. A IA propõe, e uma pessoa confirma.</p>
           <p class="label" style="margin-top:16px">Um produto LC Creative</p>
         </div>
-        <Media peca={pecas.nivelObra} alt="Nível de bolha animado, símbolo do Obra em Dia" />
+        <div class="product-art"><NivelBolha grande /></div>
       </div>
-      <div class="reveal" style="margin-top:24px"><Media peca={pecas.telaObra} alt="Tela do Obra em Dia" /></div>
+      {existe(pecas.telaObra) && <div class="reveal" style="margin-top:24px"><Media peca={pecas.telaObra} alt="Tela do Obra em Dia" /></div>}
       <p style="margin-top:28px; color: var(--muted)">Novos produtos entram aqui quando saírem do papel, com o estado de cada um: Em construção, Em teste ou Aberto.</p>
     </section>
   </div>

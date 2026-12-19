@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero3D from '../components/Hero3D.astro';
 import Marquee from '../components/Marquee.astro';
 import Media from '../components/Media.astro';
+import NivelBolha from '../components/NivelBolha.astro';
 import Split from '../components/Split.astro';
 import { artigosVisiveis, dataBR } from '../lib';
 import { pecas } from '../media';
@@ -79,7 +80,7 @@ const manifesto = 'Leio o mercado com dado na mão. Construo com IA ao lado. E m
         <p>Um produto LC Creative.</p>
         <span class="more">Conhecer o Estúdio →</span>
       </div>
-      <div class="level" aria-hidden="true"><span class="bubble"></span></div>
+      <NivelBolha />
     </a>
   </section>
 </Base>

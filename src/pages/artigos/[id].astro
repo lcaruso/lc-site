@@ -15,7 +15,7 @@ const { Content } = await render(artigo);
 <Base titulo={artigo.data.titulo} descricao={artigo.data.resumo} campo>
   <div class="progress" aria-hidden="true"></div>
   <article class="wrap" data-tone="c2">
-    <div class="read prose">
+    <div class="read prose drop">
       <span class="label">{artigo.data.pilar} · {dataBR(artigo.data.data)}</span>
       {artigo.data.rascunho && <span class="tag lava">Rascunho</span>}
       <h1 style="margin-top:14px">{artigo.data.titulo}</h1>
