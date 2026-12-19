@@ -3,7 +3,7 @@ titulo: "O streaming grátis nunca foi o fim da TV. E a IA parece estar no mesmo
 resumo: "O grátis seguiu um roteiro conhecido, os anúncios chegaram e o vídeo online virou massa. Com IA, vejo um filme parecido, com outro elenco."
 data: 2026-12-17
 pilar: "Leituras de mercado"
-rascunho: true
+rascunho: false
 ---
 
 Quando os streamings chegaram de graça, ou quase, muita gente decretou o fim da TV. Eu apostei em três coisas: a TV não ia morrer, só mudaria de tela; o grátis não ia durar; e os anúncios chegariam, cedo ou tarde.
