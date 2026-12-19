@@ -11,5 +11,5 @@ export async function artigosVisiveis() {
 }
 
 export function dataBR(d: Date) {
-  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' });
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
