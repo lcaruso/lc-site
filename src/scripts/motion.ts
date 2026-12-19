@@ -44,6 +44,7 @@ export function iniciarMovimento() {
     const caixa = document.querySelector<HTMLElement>('.rail');
     if (!trilho || !caixa) return;
     const dist = () => trilho.scrollWidth - innerWidth + 80;
+    if (dist() <= 40) return;
     gsap.to(trilho, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: caixa, pin: true, scrub: 0.6, end: () => '+=' + dist(), invalidateOnRefresh: true } });
   });
 
