@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { artigosVisiveis, dataBR } from '../../lib';
+import Media from '../../components/Media.astro';
+import { pecas } from '../../media';
 
 export async function getStaticPaths() {
   const artigos = await artigosVisiveis();
@@ -10,12 +12,14 @@ export async function getStaticPaths() {
 const { artigo } = Astro.props;
 const { Content } = await render(artigo);
 ---
-<Base titulo={artigo.data.titulo} descricao={artigo.data.resumo}>
-  <article class="wrap">
+<Base titulo={artigo.data.titulo} descricao={artigo.data.resumo} campo>
+  <div class="progress" aria-hidden="true"></div>
+  <article class="wrap" data-tone="c2">
     <div class="read prose">
       <span class="label">{artigo.data.pilar} · {dataBR(artigo.data.data)}</span>
       {artigo.data.rascunho && <span class="tag lava">Rascunho</span>}
       <h1 style="margin-top:14px">{artigo.data.titulo}</h1>
+      <Media peca={pecas.capaPost1} alt={artigo.data.titulo} class="cover" eager />
       <Content />
     </div>
   </article>

@@ -1,21 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import Split from '../components/Split.astro';
+import { pecas } from '../media';
 ---
-<Base titulo="Estúdio" descricao="LC Creative é o estúdio onde eu construo produtos. Cada um tem nome próprio.">
+<Base titulo="Estúdio" descricao="LC Creative é o estúdio onde eu construo produtos. Cada um tem nome próprio." campo>
   <div class="wrap">
-    <section class="hero page-hero">
+    <section class="hero page-hero" data-tone="c4">
       <span class="label reveal">Estúdio</span>
-      <h1 class="display reveal" style="--d:1">Estúdio</h1>
+      <Split as="h1" text="Estúdio" class="display" />
       <p class="lede reveal" style="--d:2">LC Creative é onde eu construo produtos. Cada um tem nome próprio e resolve um problema que eu vi de perto.</p>
     </section>
-    <section>
-      <div class="card tilt reveal" style="--accent:var(--c4)">
-        <span class="tag">Em construção</span>
-        <h3 style="margin-top:12px">Obra em Dia</h3>
-        <p class="lede" style="margin-top:8px">A obra entendida em segundos.</p>
-        <p>Para quem toca reformas e precisa que o cliente entenda e decida rápido. O Obra em Dia transforma a conversa espalhada da obra num painel claro: o que atrasou, o que vence e o que precisa de decisão. A IA propõe, e uma pessoa confirma.</p>
-        <p class="label" style="margin-top:16px">Um produto LC Creative</p>
+    <section data-tone="c4">
+      <div class="card tilt reveal product" style="--accent:var(--c4)">
+        <div class="product-copy">
+          <span class="tag">Em construção</span>
+          <h3 style="margin-top:12px">Obra em Dia</h3>
+          <p class="lede" style="margin-top:8px">A obra entendida em segundos.</p>
+          <p>Para quem toca reformas e precisa que o cliente entenda e decida rápido. O Obra em Dia transforma a conversa espalhada da obra num painel claro: o que atrasou, o que vence e o que precisa de decisão. A IA propõe, e uma pessoa confirma.</p>
+          <p class="label" style="margin-top:16px">Um produto LC Creative</p>
+        </div>
+        <Media peca={pecas.nivelObra} alt="Nível de bolha animado, símbolo do Obra em Dia" />
       </div>
+      <div class="reveal" style="margin-top:24px"><Media peca={pecas.telaObra} alt="Tela do Obra em Dia" /></div>
       <p style="margin-top:28px; color: var(--muted)">Novos produtos entram aqui quando saírem do papel, com o estado de cada um: Em construção, Em teste ou Aberto.</p>
     </section>
   </div>

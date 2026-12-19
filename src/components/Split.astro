@@ -1,0 +1,9 @@
+---
+// Título que entra palavra por palavra ao rolar.
+interface Props { as?: string; text: string; class?: string }
+const { as: Tag = 'h2', text, class: cls = '' } = Astro.props;
+const palavras = text.split(' ');
+---
+<Tag class={`split ${cls}`} aria-label={text}>
+  {palavras.map((p) => <span class="w" aria-hidden="true"><span class="wi">{p}</span></span>)}
+</Tag>

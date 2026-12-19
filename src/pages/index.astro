@@ -2,63 +2,84 @@
 import Base from '../layouts/Base.astro';
 import Hero3D from '../components/Hero3D.astro';
 import Marquee from '../components/Marquee.astro';
+import Media from '../components/Media.astro';
+import Split from '../components/Split.astro';
 import { artigosVisiveis, dataBR } from '../lib';
+import { pecas } from '../media';
 const artigos = (await artigosVisiveis()).slice(0, 3);
 const pilares = [
-  { t: 'Leituras de mercado', d: 'Mídia, streaming, CTV e IA, sempre com uma fonte e espaço para outras leituras.', c: 'var(--c1)' },
-  { t: 'Feito por mim', d: 'Produtos, automações e este site, construídos por mim e acelerados por IA, com os bastidores abertos.', c: 'var(--c2)' },
-  { t: 'Recursos e indicações', d: 'Ferramentas, leituras e referências que uso de verdade.', c: 'var(--c3)', breve: true },
+  { t: 'Leituras de mercado', d: 'Mídia, streaming, CTV e IA, sempre com uma fonte e espaço para outras leituras.', c: 'c1', peca: pecas.pilarMercado, href: '/artigos/' },
+  { t: 'Feito por mim', d: 'Produtos, automações e este site, construídos por mim e acelerados por IA, com os bastidores abertos.', c: 'c2', peca: pecas.pilarFeito, href: '/estudio/' },
+  { t: 'Recursos e indicações', d: 'Ferramentas, leituras e referências que uso de verdade. Em breve.', c: 'c3', peca: pecas.pilarRecursos, href: '/artigos/' },
 ];
+const manifesto = 'Leio o mercado com dado na mão. Construo com IA ao lado. E mostro o caminho, com fonte e sem certeza absoluta.';
 ---
 <Base>
   <Hero3D />
   <div id="conteudo"></div>
   <Marquee />
-  <div class="wrap">
-    <section style="margin-top:clamp(56px,8vw,96px)">
-      <h2 class="section reveal">O que você encontra aqui</h2>
-      <div class="grid3">
-        {pilares.map((p, i) => (
-          <div class="card tilt reveal" style={`--accent:${p.c};--d:${i}`}>
-            <div class="num">{String(i + 1).padStart(2, '0')}</div>
+
+  <section class="manifesto wrap" data-tone="c1">
+    <span class="label">Manifesto</span>
+    <p class="display">{manifesto.split(' ').map((p) => <span class="w">{p} </span>)}</p>
+  </section>
+
+  <section class="rail" data-tone="c2" aria-label="Pilares">
+    <div class="rail-head wrap"><Split text="O que você encontra aqui" class="section" /></div>
+    <div class="rail-track">
+      {pilares.map((p, i) => (
+        <a class="rail-card tilt" href={p.href} style={`--accent:var(--${p.c})`}>
+          <Media peca={p.peca} alt={p.t} />
+          <div class="rail-copy">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{p.t}</h3>
-            <p>{p.d} {p.breve && <span class="tag">Em breve</span>}</p>
+            <p>{p.d}</p>
           </div>
-        ))}
-      </div>
-    </section>
+        </a>
+      ))}
+    </div>
+  </section>
 
-    <section>
-      <h2 class="section reveal">Artigos recentes</h2>
-      {artigos.length === 0 ? (
-        <p class="lede reveal">O primeiro artigo chega em breve.</p>
-      ) : (
-        <ul class="list">
-          {artigos.map((a, i) => (
-            <li class="reveal" style={`--d:${i}`}>
-              <span class="label">{a.data.pilar} · {dataBR(a.data.data)}</span>
-              {a.data.rascunho && <span class="tag lava">Rascunho</span>}
-              <a class="title" href={`/artigos/${a.id}/`}>{a.data.titulo}</a>
-              <p>{a.data.resumo}</p>
-            </li>
-          ))}
-        </ul>
-      )}
-      <a class="btn reveal" href="/artigos/">Todos os artigos</a>
-    </section>
-
-    <section>
-      <h2 class="section reveal">Estúdio</h2>
-      <div class="card tilt reveal studio" style="--accent:var(--c4)">
-        <div>
-          <span class="tag">Em construção</span>
-          <h3 style="margin-top:12px">Obra em Dia</h3>
-          <p class="lede" style="margin-top:6px">A obra entendida em segundos.</p>
-          <p>Um produto LC Creative.</p>
-          <a href="/estudio/">Conhecer o Estúdio</a>
-        </div>
-        <div class="level" aria-hidden="true"><span class="bubble"></span></div>
+  <section class="wrap bastidores" data-tone="c1">
+    <div class="split-cols">
+      <div>
+        <span class="label reveal">Bastidores</span>
+        <Split text="Feito por mim, acelerado por IA" class="section" />
+        <p class="reveal" style="--d:1">Este site saiu do zero em poucos dias, com decisões abertas e cada etapa contada nos Stories.</p>
       </div>
-    </section>
-  </div>
+      <Media peca={pecas.bastidores} alt="Bastidores da construção do site" class="reveal" />
+    </div>
+  </section>
+
+  <section class="wrap" data-tone="c2">
+    <Split text="Artigos recentes" class="section" />
+    <div class="featured">
+      {artigos.map((a, i) => (
+        <a class={`feature tilt reveal ${i === 0 ? 'big' : ''}`} href={`/artigos/${a.id}/`} style={`--d:${i}`}>
+          <Media peca={pecas.capaPost1} alt={a.data.titulo} />
+          <div class="feature-copy">
+            <span class="label">{a.data.pilar} · {dataBR(a.data.data)}</span>
+            {a.data.rascunho && <span class="tag lava">Rascunho</span>}
+            <h3>{a.data.titulo}</h3>
+            <p>{a.data.resumo}</p>
+            <span class="more">Ler o artigo →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" data-tone="c4">
+    <Split text="Estúdio" class="section" />
+    <a class="card tilt reveal studio" href="/estudio/" style="--accent:var(--c4)">
+      <div>
+        <span class="tag">Em construção</span>
+        <h3 style="margin-top:12px">Obra em Dia</h3>
+        <p class="lede" style="margin-top:6px">A obra entendida em segundos.</p>
+        <p>Um produto LC Creative.</p>
+        <span class="more">Conhecer o Estúdio →</span>
+      </div>
+      <div class="level" aria-hidden="true"><span class="bubble"></span></div>
+    </a>
+  </section>
 </Base>
