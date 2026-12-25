@@ -6,7 +6,7 @@ import Media from '../components/Media.astro';
 import NivelBolha from '../components/NivelBolha.astro';
 import Split from '../components/Split.astro';
 import { artigosVisiveis, dataBR } from '../lib';
-import { pecas } from '../media';
+import { pecas, capaDoArtigo } from '../media';
 const artigos = (await artigosVisiveis()).slice(0, 3);
 const pilares = [
   { t: 'Leituras de mercado', d: 'Mídia, streaming, CTV e IA, sempre com uma fonte e espaço para outras leituras.', c: 'c1', peca: pecas.pilarMercado, href: '/artigos/' },
@@ -57,7 +57,7 @@ const manifesto = 'Leio o mercado com dado na mão. Construo com IA ao lado. E m
     <div class="featured">
       {artigos.map((a, i) => (
         <a class={`feature tilt reveal ${i === 0 ? 'big' : ''}`} href={`/artigos/${a.id}/`} style={`--d:${i}`}>
-          <Media peca={pecas.capaPost1} alt={a.data.titulo} />
+          <Media peca={capaDoArtigo(a.data.capa)} alt={a.data.titulo} />
           <div class="feature-copy">
             <span class="label">{a.data.pilar} · {dataBR(a.data.data)}</span>
             {a.data.rascunho && <span class="tag lava">Rascunho</span>}

@@ -20,3 +20,9 @@ export const pecas = {
 export function existe(p: Peca) {
   return fs.existsSync(path.join(process.cwd(), 'public', 'media', p.arquivo));
 }
+
+// Capa de cada artigo: o arquivo do campo "capa" (em public/media/) ou, sem ele, a capa do post 1.
+export function capaDoArtigo(capa?: string): Peca {
+  if (!capa) return pecas.capaPost1;
+  return { arquivo: capa, tipo: 'imagem', nome: 'Capa do artigo', formato: '16:9', tom: 'c2' };
+}
